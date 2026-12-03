@@ -65,9 +65,10 @@ export const putSubscription = (which: Which, bypassProxy = false) =>
   });
 export const patchSubscription = (body: Record<string, unknown>) =>
   call<TouchResponse>({ url: "subscription", method: "patch", data: body });
-export const getPingLatency = (whiches: Which[]) =>
+export const getNodeLatency = (whiches: Which[], signal?: AbortSignal) =>
   call<{ whiches: Which[] }>({
-    url: "pingLatency",
+    url: "nodeLatency",
+    signal,
     method: "get",
     params: { whiches },
     timeout: timeouts.none,
@@ -107,8 +108,12 @@ export const deleteV2ray = () =>
 
 // ---- outbound groups ---------------------------------------------------------
 export const getOutbounds = () =>
-  call<{ outbounds: string[] }>({ url: "outbounds", method: "get" });
+  call<{ outbounds: string[]; automaticOutbounds?: string[] }>({
+    url: "outbounds",
+    method: "get",
+  });
 export interface OutboundSetting {
+  autoAdd?: boolean;
   probeURL: string;
   probeInterval: string;
   type: string;
