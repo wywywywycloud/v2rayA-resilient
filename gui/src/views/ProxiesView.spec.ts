@@ -67,6 +67,25 @@ afterEach(() => {
 });
 
 describe("unified proxies page", () => {
+  test("shows the source above the protocol in cards and rows", async () => {
+    const card = wrapper
+      .findAllComponents(NodeCard)
+      .find((node) => node.props("row").name === "West")!;
+    const heading = card.get(".node-card__heading");
+    expect(heading.get("h3").text()).toBe("West");
+    expect(heading.get("p").text()).toBe("feed-0.example");
+    expect(card.get(".node-card__body > div:last-child > p").text()).toBe(
+      "vless",
+    );
+
+    await button("List").trigger("click");
+    const row = wrapper
+      .findAllComponents(NodeListItem)
+      .find((node) => node.props("row").name === "West")!;
+    expect(
+      row.findAll(".v-list-item-subtitle").map((detail) => detail.text()),
+    ).toEqual(["feed-0.example", "vless"]);
+  });
   test("shows node cards, switches to a real list and remembers it", async () => {
     expect(wrapper.findAllComponents(NodeCard)).toHaveLength(4);
     await button("List").trigger("click");

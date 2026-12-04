@@ -134,16 +134,31 @@ afterEach(() => {
 });
 
 describe("dashboard", () => {
-  test("shows the subscription name above its host and names the menu", async () => {
+  test("groups a subscription name with its host and omits a duplicate host", async () => {
     const data = response();
-    data.touch.subscriptions[0].profileTitle = "Provider title";
+    const subscription = data.touch.subscriptions[0];
+    subscription.profileTitle = "Provider title";
+    data.touch.subscriptions.push({
+      ...subscription,
+      id: 2,
+      host: "unnamed.example",
+      address: "https://unnamed.example",
+      profileTitle: "",
+    });
     vi.mocked(getTouch).mockResolvedValue(data);
     wrapper = mountWithApp(DashboardView);
     await flushPromises();
-    const row = wrapper.get(".dashboard-subscriptions .v-list-item");
-    expect(row.get("p").text()).toBe("Provider title");
-    expect(row.get("p + p").text()).toBe("subscription.example");
-    expect(row.get("button").attributes("aria-label")).toContain(
+    const [named, unnamed] = wrapper.findAll(
+      ".dashboard-subscriptions .v-list-item",
+    );
+    const heading = (row: typeof named) =>
+      row
+        .get("div.dashboard-wrap")
+        .findAll("p")
+        .map((line) => line.text());
+    expect(heading(named)).toEqual(["Provider title", "subscription.example"]);
+    expect(heading(unnamed)).toEqual(["unnamed.example"]);
+    expect(named.get("button").attributes("aria-label")).toContain(
       "Provider title",
     );
   });
@@ -464,7 +479,8 @@ describe("dashboard", () => {
     expect(putSubscription).not.toHaveBeenCalled();
     expect(dialogState.stack).toHaveLength(1);
     expect(dialogState.stack[0].props).toMatchObject({
-      message: "The core is stopped. Update all subscriptions without the proxy?",
+      message:
+        "The core is stopped. Update all subscriptions without the proxy?",
     });
 
     closeDialog(dialogState.stack[0].id, true);

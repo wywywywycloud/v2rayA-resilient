@@ -540,18 +540,19 @@ defineExpose({ sync });
             :key="subscription.id"
             class="px-0 py-2"
           >
-            <p class="md3-title-small mb-1 dashboard-wrap" dir="auto">
-              {{ subscription.name }}
-            </p>
-            <p
-              v-if="
-                subscription.host && subscription.name !== subscription.host
-              "
-              class="md3-body-small text-on-surface-variant mb-1 dashboard-wrap"
-              dir="ltr"
-            >
-              {{ subscription.host }}
-            </p>
+            <div class="dashboard-wrap mb-2" dir="auto">
+              <p class="md3-title-small ma-0">
+                {{ subscription.name }}
+              </p>
+              <p
+                v-if="
+                  subscription.host && subscription.name !== subscription.host
+                "
+                class="md3-body-small text-on-surface-variant ma-0"
+              >
+                <bdi dir="ltr">{{ subscription.host }}</bdi>
+              </p>
+            </div>
             <p
               class="md3-body-small text-on-surface-variant mb-2 dashboard-wrap"
               dir="auto"

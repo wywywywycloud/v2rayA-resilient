@@ -37,9 +37,12 @@ const { t } = useI18n();
     <v-list-item-title class="md3-title-small" dir="auto">{{
       row.name
     }}</v-list-item-title>
-    <v-list-item-subtitle class="md3-body-small"
-      >{{ row.net }} {{ source }}</v-list-item-subtitle
-    >
+    <v-list-item-subtitle v-if="source" class="md3-body-small" dir="auto">{{
+      source
+    }}</v-list-item-subtitle>
+    <v-list-item-subtitle class="md3-body-small">{{
+      row.net
+    }}</v-list-item-subtitle>
     <template #append>
       <div class="node-list-item__append d-flex align-center ga-2">
         <NodeLatency :latency="row.pingLatency" />

@@ -41,26 +41,34 @@ const { t } = useI18n();
         @update:model-value="emit('check', !!$event)"
       />
       <div class="node-card__body flex-grow-1">
-        <div class="d-flex align-center ga-2">
+        <div class="d-flex align-start ga-2">
           <v-icon
             v-if="member"
             :icon="mdiCheck"
             size="20"
             color="primary"
-            class="flex-shrink-0"
+            class="node-card__member flex-shrink-0"
           />
-          <h3 class="node-card__name md3-title-small" dir="auto">
-            {{ row.name }}
-          </h3>
+          <div class="node-card__heading flex-grow-1" dir="auto">
+            <h3 class="node-card__name md3-title-small ma-0">
+              {{ row.name }}
+            </h3>
+            <p
+              v-if="source"
+              class="md3-body-small text-on-surface-variant node-card__detail ma-0"
+            >
+              <bdi>{{ source }}</bdi>
+            </p>
+          </div>
           <v-chip
             v-if="inUse"
             size="small"
             variant="tonal"
-            class="flex-shrink-0"
+            class="flex-shrink-0 mt-2"
             >{{ t("proxies.inUse") }}</v-chip
           >
           <NodeMenu
-            class="node-card__menu"
+            class="flex-shrink-0"
             :groups="groups"
             :member-groups="memberGroups"
             :local="row._type === 'server'"
@@ -71,9 +79,9 @@ const { t } = useI18n();
         </div>
         <div class="d-flex align-center ga-2 mt-1">
           <p
-            class="md3-body-small text-on-surface-variant node-card__source ma-0"
+            class="md3-body-small text-on-surface-variant node-card__detail ma-0"
           >
-            {{ row.net }} {{ source }}
+            {{ row.net }}
           </p>
           <v-spacer />
           <NodeLatency :latency="row.pingLatency" />
@@ -86,8 +94,12 @@ const { t } = useI18n();
 .node-card__body {
   min-width: 0;
 }
-.node-card__menu {
-  margin-inline-start: auto;
+.node-card__heading {
+  min-width: 0;
+  padding-block-start: 10px;
+}
+.node-card__member {
+  margin-block-start: 10px;
 }
 .node-card__name {
   display: -webkit-box;
@@ -95,10 +107,8 @@ const { t } = useI18n();
   -webkit-box-orient: vertical;
   overflow: hidden;
   overflow-wrap: anywhere;
-  min-width: 0;
-  flex: 1;
 }
-.node-card__source {
+.node-card__detail {
   overflow-wrap: anywhere;
   min-width: 0;
 }
